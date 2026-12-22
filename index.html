@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=794">
+<meta name="color-scheme" content="only light">
+<title> </title>
+<style>
+  /* A4 paper, zero page margin => no browser header/footer (date, title, file path) */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  /* Force light look so phone dark mode doesn't turn text invisible */
+  :root {
+    color-scheme: only light;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  /* Spacing from paper edge is given here instead of @page margin */
+  .page {
+    width: 210mm;
+    box-sizing: border-box;
+    padding: 15mm 10mm;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  input {
+    border-top-style: hidden;
+    border-bottom-style: hidden;
+    border-right-style: hidden;
+    border-left-style: hidden;
+    font-size: 18px;
+    background: #fff;
+    color: #000;
+  }
+
+  .no-outline:focus,
+  input:focus {
+    outline: none;
+  }
+
+  /* Same "=====" divider as original, clipped to the page width */
+  .line {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  td {
+    white-space: nowrap;
+  }
+
+  /* shifts the E.Date / L.Date / Time block to the right */
+  tr td:nth-child(4) {
+    padding-left: 30px;
+  }
+
+  .print-bar {
+    text-align: center;
+    padding: 10px;
+  }
+
+  .print-bar button {
+    font-size: 16px;
+    padding: 6px 20px;
+    margin: 0 4px;
+    cursor: pointer;
+  }
+
+
+  /* ---- On-screen only: make editable values easy to spot (not printed) ---- */
+  @media screen {
+    input {
+      background: #fff8cc;
+      border: 1px solid #d9c25a;
+      border-radius: 4px;
+      padding: 2px 4px;
+    }
+    input:focus {
+      background: #fff;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.25);
+    }
+    [contenteditable="true"] {
+      outline: 1px dashed #d9c25a;
+      background: #fffdf0;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px solid #1a73e8;
+      background: #fff;
+    }
+  }
+
+  .hint {
+    font-size: 13px;
+    color: #555;
+    margin-top: 6px;
+  }
+
+
+
+  @media print {
+    .print-bar { display: none; }
+    .page { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <button onclick="window.print()">Print</button>
+  <div class="hint">Tap any yellow field to edit it</div>
+</div>
+
+<div class="page">
+
+  <div contenteditable="true" style="font-size: 24px; font-weight: bold;"><center>BHARATH WEIGH BRIDGE<br></center></div>
+  <div contenteditable="true"><center>DWARAKAPET ROAD NARSAMPET WARANGAL<br></center></div>
+  <div contenteditable="true"><center>80 TONNES CAPACITY COMPUTERIZED <br></center></div>
+  <div class="line">======================================================================================================================================================</div>
+
+  <table>
+    <tbody>
+      <tr>
+        <th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Ticket Number</td>
+        <td>:</td>
+        <td colspan="7"><input placeholder="Input Ticket Number" class="no-outline" value="16796" style="font-size: 18px;"></td>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Vehicle Number</td>
+        <td>:</td>
+        <td colspan="7"><input placeholder="Input Vehicle Number" value="AP16Y8969" style="font-size: 18px;"></td>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Material</td>
+        <td>:</td>
+        <td colspan="7"><input placeholder="Input Material" value="BROKEN RICE" style="font-size: 18px;"></td>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Supplier</td>
+        <td>:</td>
+        <td colspan="7"><input placeholder="Input Supplier" value="OUTSIDE VECHICLE" style="font-size: 18px;"></td>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Empty Weight</td>
+        <td>:</td>
+        <td><input placeholder="Input Empty Weight" value="08610 KGS" size="11" style="font-size: 18px;"></td>
+        <td>&nbsp; &nbsp; <span style="font-size: 18px;">E.Date</span></td>
+        <td>:</td>
+        <td><input placeholder="Input E.Date" value="02/04/2023" size="11" style="font-size: 18px;"></td>
+        <td>&nbsp; &nbsp; <span style="font-size: 18px;">L.Date</span></td>
+        <td>:</td>
+        <td><input placeholder="Input E.Time" value="13:25" size="6" style="font-size: 18px;"></td>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Loaded Weight</td>
+        <td>:</td>
+        <td><input placeholder="Input Loaded Weight" value="34705 KGS" size="11" style="font-size: 18px;"></td>
+        <td>&nbsp; &nbsp; <span style="font-size: 18px;">L.Date</span></td>
+        <td>:</td>
+        <td><input placeholder="Input L.Date" value="02/04/2023" size="11" style="font-size: 18px;"></td>
+        <td>&nbsp; &nbsp; <span style="font-size: 18px;">L.Time</span></td>
+        <td>:</td>
+        <td><input placeholder="Input L.Time" value="21:02" size="6" style="font-size: 18px;"></td>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Net Weight</td>
+        <td>:</td>
+        <td colspan="7"><input placeholder="Input Net Weight" value="26095 KGS" style="font-size: 18px;"></td>
+      </tr>
+      <tr>
+        <td style="font-size: 18px;">Amount</td>
+        <td>:</td>
+        <td colspan="7"><input placeholder="Input Amount" value="200/-" style="font-size: 18px;"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="line">======================================================================================================================================================</div>
+
+</div>
+
+
+
+</body>
+</html>
