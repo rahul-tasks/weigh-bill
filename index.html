@@ -117,6 +117,7 @@
 
 <div class="print-bar">
   <button onclick="window.print()">Print</button>
+  <button onclick="shareBill()">Share</button>
   <div class="hint">Tap any yellow field to edit it</div>
 </div>
 
@@ -193,5 +194,38 @@
 
 
 
+
+<script>
+  function billText() {
+    var heads = Array.from(document.querySelectorAll('.page > div[contenteditable]'))
+      .map(function (d) { return d.innerText.trim(); }).filter(Boolean);
+    var v = Array.from(document.querySelectorAll('.page input')).map(function (i) { return i.value; });
+    return heads.join('\n') + '\n' +
+      '------------------------------\n' +
+      'Ticket Number : ' + v[0] + '\n' +
+      'Vehicle Number : ' + v[1] + '\n' +
+      'Material : ' + v[2] + '\n' +
+      'Supplier : ' + v[3] + '\n' +
+      'Empty Weight : ' + v[4] + '  E.Date : ' + v[5] + '  L.Date : ' + v[6] + '\n' +
+      'Loaded Weight : ' + v[7] + '  L.Date : ' + v[8] + '  L.Time : ' + v[9] + '\n' +
+      'Net Weight : ' + v[10] + '\n' +
+      'Amount : ' + v[11] + '\n' +
+      '------------------------------';
+  }
+
+  async function shareBill() {
+    var text = billText();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Weigh Bill', text: text });
+      } catch (e) { /* user closed the share sheet */ }
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(text);
+      alert('Sharing is not supported in this browser. Bill text copied instead.');
+    } else {
+      alert('Sharing is not supported in this browser.');
+    }
+  }
+</script>
 </body>
 </html>
