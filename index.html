@@ -116,6 +116,8 @@
 <body>
 
 <div class="print-bar">
+  <button id="shareBtn" onclick="sharePdf()">Share PDF</button>
+  <button id="dlBtn" onclick="downloadPdf()">Download PDF</button>
   <button onclick="window.print()">Print</button>
   <div class="hint">Tap any yellow field to edit it</div>
 </div>
@@ -193,5 +195,61 @@
 
 
 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  // Builds the PDF in the page itself, so no browser header/footer (URL, date, page no.) is ever added.
+  async function buildPdf() {
+    var el = document.querySelector('.page');
+    var canvas = await html2canvas(el, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      windowWidth: 794,
+      onclone: function (doc) {
+        var st = doc.createElement('style');
+        st.textContent =
+          'input{background:#fff !important;border:none !important;padding:0 !important;box-shadow:none !important;}' +
+          '[contenteditable]{outline:none !important;background:none !important;}';
+        doc.head.appendChild(st);
+      }
+    });
+    var jsPDF = window.jspdf.jsPDF;
+    var pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    var w = 210;
+    var h = canvas.height * w / canvas.width;
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, Math.min(h, 297));
+    return pdf;
+  }
+
+  function fileName() {
+    var t = document.querySelector('.page input');
+    return 'Weigh_Bill_' + (t && t.value ? t.value.trim() : 'ticket') + '.pdf';
+  }
+
+  async function downloadPdf() {
+    var b = document.getElementById('dlBtn'); b.disabled = true;
+    try { (await buildPdf()).save(fileName()); }
+    catch (e) { alert('Could not create PDF: ' + e.message); }
+    b.disabled = false;
+  }
+
+  async function sharePdf() {
+    var b = document.getElementById('shareBtn'); b.disabled = true;
+    try {
+      var pdf = await buildPdf();
+      var file = new File([pdf.output('blob')], fileName(), { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Weigh Bill' });
+      } else {
+        pdf.save(fileName());
+        alert('Sharing is not supported in this browser. PDF downloaded instead.');
+      }
+    } catch (e) {
+      if (e.name !== 'AbortError') alert('Could not share PDF: ' + e.message);
+    }
+    b.disabled = false;
+  }
+</script>
 </body>
 </html>
